@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Clientes{% endblock %}
+{% block conteudo %}
+<header class="cabecalho"><div><h1>Clientes</h1><p>Cadastre clientes e consulte os registros por CPF.</p></div></header>
+<div class="colunas">
+    <section class="painel bloco" id="cadastro">
+        <h2>Cadastrar cliente</h2>
+        <form method="post" class="formulario">
+            <label>Nome completo <input name="nome" value="{{ dados.get('nome', '') }}" required></label>
+            <label>CPF <input name="cpf" value="{{ dados.get('cpf', '') }}" required></label>
+            <label>Tipo de cliente
+                <select name="tipo" required>
+                    <option value="">Selecione o tipo</option>
+                    {% for opcao, tipo in tipos.items() %}
+                        <option value="{{ opcao }}" {% if dados.get('tipo') == opcao %}selected{% endif %}>{{ tipo }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button class="botao" type="submit">Cadastrar cliente</button>
+        </form>
+    </section>
+    <section class="painel">
+        <div class="painel-titulo">
+            <h2>Clientes cadastrados</h2>
+            <form method="get" action="{{ url_for('paginas.clientes') }}" class="busca">
+                <label>Buscar por CPF <input name="cpf" value="{{ cpf }}"></label>
+                <button class="botao secundario" type="submit">Buscar</button>
+                {% if cpf %}<a class="botao secundario" href="{{ url_for('paginas.clientes') }}">Limpar</a>{% endif %}
+            </form>
+        </div>
+        {% if clientes %}
+        <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de clientes">
+            <table><thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Tipo</th></tr></thead>
+                <tbody>{% for cliente in clientes %}
+                    <tr><td>{{ cliente.id_cliente }}</td><td>{{ cliente.nome }}</td><td>{{ cliente.cpf }}</td><td><span class="etiqueta">{{ cliente.tipo }}</span></td></tr>
+                {% endfor %}</tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="vazio">{{ "Nenhum cliente encontrado para esse CPF." if cpf else "Nenhum cliente cadastrado." }}</div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

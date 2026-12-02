@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Visão geral{% endblock %}
+{% block conteudo %}
+<header class="cabecalho">
+    <div><h1>Visão geral</h1><p>Acompanhe o movimento do estacionamento.</p></div>
+    <a class="botao" href="{{ url_for('paginas.entrada') }}">Registrar entrada</a>
+</header>
+<section class="indicadores" aria-label="Indicadores do estacionamento">
+    <div class="indicador"><span>Clientes cadastrados</span><strong>{{ clientes|length }}</strong></div>
+    <div class="indicador"><span>Veículos estacionados</span><strong>{{ registros|length }}</strong></div>
+    <div class="indicador"><span>Operações concluídas</span><strong>{{ relatorio.total_operacoes }}</strong></div>
+    <div class="indicador destaque"><span>Total arrecadado</span><strong>{{ relatorio.total_arrecadado|reais }}</strong></div>
+</section>
+<div class="acoes atalhos">
+    <a class="botao secundario" href="{{ url_for('paginas.clientes') }}#cadastro">Cadastrar cliente</a>
+    <a class="botao secundario" href="{{ url_for('paginas.saida') }}">Registrar saída</a>
+</div>
+<section class="painel">
+    <div class="painel-titulo"><h2>Veículos no pátio</h2></div>
+    {% include "tabela_estacionados.html" %}
+</section>
+{% endblock %}

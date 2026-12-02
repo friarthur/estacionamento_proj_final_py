@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Veículos estacionados{% endblock %}
+{% block conteudo %}
+<header class="cabecalho">
+    <div><h1>Veículos estacionados</h1><p>Consulte as permanências em andamento.</p></div>
+    <a class="botao" href="{{ url_for('paginas.entrada') }}">Registrar entrada</a>
+</header>
+<section class="painel">
+    <div class="painel-titulo"><h2>Veículos no pátio</h2></div>
+    {% include "tabela_estacionados.html" %}
+</section>
+{% endblock %}

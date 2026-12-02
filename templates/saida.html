@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar saída{% endblock %}
+{% block conteudo %}
+<header class="cabecalho"><div><h1>Registrar saída</h1><p>Consulte a permanência pela placa e confirme o pagamento simulado.</p></div></header>
+<section class="painel bloco">
+    <h2>Localizar veículo</h2>
+    <form method="get" class="busca">
+        <label>Placa <input class="placa" name="placa" value="{{ placa }}" required></label>
+        <button class="botao" type="submit">Consultar saída</button>
+    </form>
+</section>
+{% if dados %}
+{% set registro = dados.registro %}
+<div class="colunas saida">
+    <section class="painel bloco">
+        <h2>Resumo da permanência</h2>
+        <dl>
+            <dt>Cliente</dt><dd>{{ registro.cliente.nome }} · {{ registro.cliente.tipo }}</dd>
+            <dt>CPF</dt><dd>{{ registro.cliente.cpf }}</dd>
+            <dt>Veículo</dt><dd>{{ registro.veiculo.placa }} · {{ registro.veiculo.modelo }} · {{ registro.veiculo.tipo }}</dd>
+            <dt>Entrada</dt><dd>{{ registro.data_hora_entrada|data }}</dd>
+            <dt>Saída</dt><dd>{{ dados.data_hora_saida|data }}</dd>
+            <dt>Tempo de permanência</dt><dd>{{ (dados.data_hora_saida - registro.data_hora_entrada)|duracao }}</dd>
+            <dt>Horas cobradas</dt><dd>{{ dados.horas_cobradas }} h</dd>
+        </dl>
+    </section>
+    <section class="painel bloco">
+        <h2>Pagamento</h2>
+        <dl>
+            <dt>Valor original</dt><dd>{{ dados.valor_original|reais }}</dd>
+            <dt>Desconto</dt><dd>{{ dados.desconto|reais }}</dd>
+            <dt>Valor final</dt><dd class="valor-final">{{ dados.valor_final|reais }}</dd>
+        </dl>
+        <form method="post" class="formulario">
+            <input type="hidden" name="codigo" value="{{ codigo }}">
+            {% if dados.valor_final == 0 %}
+                <p class="mensagem sucesso">Isenção Mensalista</p>
+                <input type="hidden" name="forma" value="ISENTO">
+            {% else %}
+                <label>Forma de pagamento
+                    <select name="forma" required>
+                        <option value="">Selecione uma forma</option>
+                        {% for opcao, forma in formas.items() %}<option value="{{ opcao }}">{{ forma }}</option>{% endfor %}
+                    </select>
+                </label>
+            {% endif %}
+            <div class="acoes">
+                <button class="botao" type="submit" name="acao" value="confirmar">Confirmar operação</button>
+                <button class="botao secundario" type="submit" name="acao" value="cancelar" formnovalidate>Cancelar</button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+[
+    {
+        "id_pagamento": 1,
+        "cpf_cliente": "129.107.727-80",
+        "nome_cliente": "Arthur Reis",
+        "tipo_cliente": "Comum",
+        "placa_veiculo": "SSAS41S",
+        "modelo_veiculo": "hb20",
+        "tipo_veiculo": "Carro",
+        "data_hora_entrada": "2026-11-26T23:20:18.930209",
+        "data_hora_saida": "2026-11-26T23:20:26.353362",
+        "horas_cobradas": 1,
+        "valor_original": 10.0,
+        "desconto": 0.0,
+        "valor_final": 10.0,
+        "forma_pagamento": "PIX"
+    }
+]

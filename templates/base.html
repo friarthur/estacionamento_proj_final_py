@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}{% endblock %} · Estacionamento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <aside class="lateral">
+        <a class="marca" href="{{ url_for('paginas.inicio') }}"><span class="simbolo" aria-hidden="true">P</span> Estacionamento</a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="navegacao" hidden>Menu</button>
+        <nav id="navegacao" aria-label="Menu principal">
+            {% for rota, nome in [('inicio', 'Visão geral'), ('clientes', 'Clientes'), ('entrada', 'Registrar entrada'), ('saida', 'Registrar saída'), ('estacionados', 'Veículos estacionados'), ('pagamentos', 'Pagamentos'), ('relatorio', 'Relatório financeiro')] %}
+                <a href="{{ url_for('paginas.' ~ rota) }}" {% if request.endpoint == 'paginas.' ~ rota or (rota == 'saida' and request.endpoint == 'paginas.confirmar_saida') %}aria-current="page"{% endif %}>{{ nome }}</a>
+            {% endfor %}
+        </nav>
+    </aside>
+    <main class="conteudo" id="conteudo">
+        {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+            <div class="mensagem {{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</div>
+        {% endfor %}
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>

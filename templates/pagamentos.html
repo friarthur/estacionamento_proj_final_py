@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Pagamentos{% endblock %}
+{% block conteudo %}
+<header class="cabecalho"><div><h1>Pagamentos</h1><p>Consulte as operações concluídas.</p></div></header>
+<section class="painel">
+    <div class="painel-titulo"><h2>Histórico de pagamentos</h2></div>
+    {% if pagamentos %}
+    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de pagamentos">
+        <table>
+            <thead><tr><th>ID</th><th>Cliente</th><th>Categoria</th><th>Placa</th><th>Veículo</th><th>Permanência</th><th>Original</th><th>Desconto</th><th>Final</th><th>Forma</th></tr></thead>
+            <tbody>{% for pagamento in pagamentos %}
+                <tr>
+                    <td>{{ pagamento.id_pagamento }}</td><td>{{ pagamento.nome_cliente }}</td><td>{{ pagamento.tipo_cliente }}</td>
+                    <td class="placa">{{ pagamento.placa_veiculo }}</td><td>{{ pagamento.tipo_veiculo }}</td>
+                    <td>{{ (pagamento.data_hora_saida - pagamento.data_hora_entrada)|duracao }}<small>{{ pagamento.horas_cobradas }} h cobradas</small></td>
+                    <td>{{ pagamento.valor_original|reais }}</td><td>{{ pagamento.desconto|reais }}</td>
+                    <td>{{ pagamento.valor_final|reais }}</td><td>{{ pagamento.forma_pagamento }}</td>
+                </tr>
+            {% endfor %}</tbody>
+        </table>
+    </div>
+    {% else %}<div class="vazio">Nenhum pagamento registrado.</div>{% endif %}
+</section>
+{% endblock %}

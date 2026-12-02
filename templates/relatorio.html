@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Relatório financeiro{% endblock %}
+{% block conteudo %}
+<header class="cabecalho"><div><h1>Relatório financeiro</h1><p>Consulte os valores consolidados das operações registradas.</p></div></header>
+<section class="indicadores" aria-label="Indicadores financeiros">
+    <div class="indicador"><span>Operações concluídas</span><strong>{{ relatorio.total_operacoes }}</strong></div>
+    <div class="indicador"><span>Valor bruto</span><strong>{{ relatorio.total_bruto|reais }}</strong></div>
+    <div class="indicador"><span>Total de descontos</span><strong>{{ relatorio.total_descontos|reais }}</strong></div>
+    <div class="indicador destaque"><span>Valor arrecadado</span><strong>{{ relatorio.total_arrecadado|reais }}</strong></div>
+</section>
+<div class="colunas relatorio">
+    <section class="painel">
+        <div class="painel-titulo"><h2>Por tipo de cliente</h2></div>
+        {% if relatorio.atendimentos_por_tipo %}
+        <div class="rolagem">
+            <table><thead><tr><th>Tipo</th><th>Atendimentos</th><th>Arrecadação</th></tr></thead>
+                <tbody>{% for tipo, quantidade in relatorio.atendimentos_por_tipo.items() %}
+                    <tr><td>{{ tipo }}</td><td>{{ quantidade }}</td><td>{{ relatorio.arrecadacao_por_tipo[tipo]|reais }}</td></tr>
+                {% endfor %}</tbody>
+            </table>
+        </div>
+        {% else %}<div class="vazio">Nenhum atendimento concluído.</div>{% endif %}
+    </section>
+    <section class="painel">
+        <div class="painel-titulo"><h2>Por forma de pagamento</h2></div>
+        {% if relatorio.arrecadacao_por_forma %}
+        <div class="rolagem">
+            <table><thead><tr><th>Forma</th><th>Arrecadação</th></tr></thead>
+                <tbody>{% for forma, valor in relatorio.arrecadacao_por_forma.items() %}
+                    <tr><td>{{ forma }}</td><td>{{ valor|reais }}</td></tr>
+                {% endfor %}</tbody>
+            </table>
+        </div>
+        {% else %}<div class="vazio">Nenhuma operação registrada.</div>{% endif %}
+    </section>
+</div>
+{% endblock %}

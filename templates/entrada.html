@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar entrada{% endblock %}
+{% block conteudo %}
+<header class="cabecalho"><div><h1>Registrar entrada</h1><p>Vincule o veículo a um cliente cadastrado.</p></div></header>
+<section class="painel bloco formulario-pagina">
+    <h2>Dados da entrada</h2>
+    <form method="post" class="formulario">
+        <label>CPF do cliente <input name="cpf" value="{{ dados.get('cpf', '') }}" required></label>
+        <label>Placa <input class="placa" name="placa" value="{{ dados.get('placa', '') }}" required></label>
+        <label>Modelo <input name="modelo" value="{{ dados.get('modelo', '') }}" required></label>
+        <label>Tipo de veículo
+            <select name="tipo" required>
+                <option value="">Selecione o tipo</option>
+                <option value="1" {% if dados.get('tipo') == '1' %}selected{% endif %}>Carro</option>
+                <option value="2" {% if dados.get('tipo') == '2' %}selected{% endif %}>Moto</option>
+            </select>
+        </label>
+        <div class="acoes">
+            <button class="botao" type="submit">Registrar entrada</button>
+            <a class="botao secundario" href="{{ url_for('paginas.estacionados') }}">Ver pátio</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

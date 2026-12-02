@@ -1,0 +1,18 @@
+{% if registros %}
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de veículos estacionados">
+<table>
+    <thead><tr><th>Placa</th><th>Modelo</th><th>Veículo</th><th>Cliente</th><th>Categoria</th><th>Entrada</th><th>Ação</th></tr></thead>
+    <tbody>
+    {% for registro in registros %}
+        <tr>
+            <td class="placa">{{ registro.veiculo.placa }}</td><td>{{ registro.veiculo.modelo }}</td><td>{{ registro.veiculo.tipo }}</td>
+            <td>{{ registro.cliente.nome }}</td><td><span class="etiqueta">{{ registro.cliente.tipo }}</span></td><td>{{ registro.data_hora_entrada|data }}</td>
+            <td><a href="{{ url_for('paginas.saida', placa=registro.veiculo.placa) }}">Registrar saída</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="vazio"><strong>Pátio vazio</strong><p>As entradas registradas aparecem aqui.</p></div>
+{% endif %}
